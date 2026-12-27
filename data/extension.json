@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "id": "ext-01",
+      "published": false,
+      "title": "",
+      "description": "",
+      "price": null,
+      "images": [],
+      "options": [],
+      "delivery": "",
+      "checkoutUrl": "",
+      "available": true,
+      "supplier": {
+        "name": "AliExpress",
+        "itemId": "1005007797758134",
+        "url": "https://www.aliexpress.com/item/1005007797758134.html",
+        "cost": null
+      }
+    },
+    {
+      "id": "ext-02",
+      "published": false,
+      "title": "",
+      "description": "",
+      "price": null,
+      "images": [],
+      "options": [],
+      "delivery": "",
+      "checkoutUrl": "",
+      "available": true,
+      "supplier": {
+        "name": "AliExpress",
+        "itemId": "3256810551796659",
+        "url": "https://www.aliexpress.us/item/3256810551796659.html",
+        "cost": null
+      }
+    }
+  ]
+}

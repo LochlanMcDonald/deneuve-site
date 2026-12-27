@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "id": "sample-one",
+      "published": true,
+      "title": "Sample piece one",
+      "description": "A made-up entry used only by the tests.",
+      "price": 48,
+      "images": ["/assets/img/mark-small.png", "javascript:alert(1)", "https://img.example.test/one.jpg"],
+      "options": ["Small", "Medium", ""],
+      "delivery": "Two to three weeks",
+      "checkoutUrl": "https://pay.example.test/one",
+      "supplier": { "name": "Supplier", "itemId": "123", "url": "https://supplier.example.test/123", "cost": 9.5 }
+    },
+    {
+      "id": "sample-two",
+      "published": true,
+      "title": "Sample piece two",
+      "price": 20,
+      "checkoutUrl": "javascript:alert(1)",
+      "available": false
+    },
+    { "id": "draft", "published": false, "title": "Draft", "price": 10 },
+    { "id": "no-price", "published": true, "title": "No price", "price": null },
+    { "id": "no-title", "published": true, "title": "  ", "price": 10 },
+    { "id": "string-price", "published": true, "title": "String price", "price": "10" }
+  ]
+}

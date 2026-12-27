@@ -49,15 +49,18 @@ src/
   app.js                Builds the Express app (separate so tests can mount it)
   config.js             Environment-driven settings
   catalogue.js          Upstream fetch, normalisation, in-memory cache
+  extension.js          Reads data/extension.json, returns the public listing
   middleware.js         Security headers, request log, static cache policy
 public/
   index.html            The shop
   about.html            What the business actually is, in detail
+  extension.html        New, supplier-shipped pieces (not vintage)
   404.html 500.html     Error pages
   assets/css/           styles.css (design system) + fonts.css (self-hosted faces)
-  assets/js/            theme.js (pre-paint) + ES modules: util, ui, cart, shop, forms
+  assets/js/            theme.js (pre-paint) + ES modules: util, ui, cart, shop, extension, forms
   assets/fonts/         Fraunces, Jost, Alfa Slab One — woff2, latin + latin-ext
   assets/img/           Derived web images. Generated; do not edit by hand.
+data/extension.json     The Extension products. Edited by hand.
 artwork/                Full-resolution masters. Not served.
 tools/build-assets.py   Regenerates public/assets/img/ from artwork/
 test/                   node:test suites and a sample catalogue fixture
@@ -112,6 +115,37 @@ It de-mattes the cut-outs (the originals have a dark fringe that haloes on
 light backgrounds), trims, resizes, quantises, and writes PNG and WebP plus
 favicons and the social card. This took the two logo files from 4.9 MB to
 56 kB. The script prints which format won for each image; reference that one.
+
+## The Extension page
+
+`/extension` lists new pieces that a supplier ships straight to the buyer. It
+is separate from the vintage catalogue and says so on the page.
+
+Products live in `data/extension.json`. One entry per product:
+
+| Field | What it is |
+| --- | --- |
+| `published` | `true` puts it on the page. Anything else keeps it hidden. |
+| `title`, `description` | What the customer reads. |
+| `price` | A number, in CAD. This is the selling price, not the supplier cost. |
+| `images` | Paths under `/assets/img/` or `https://` URLs. The first one is shown. |
+| `options` | Sizes or colours, as a list of strings. |
+| `delivery` | Delivery time in plain words, for example `Two to three weeks`. |
+| `checkoutUrl` | An `https://` payment link. The Buy button goes there. |
+| `available` | `false` shows the piece as sold out. |
+| `supplier` | Private. Where it is bought and what it costs. Never sent to the browser. |
+
+An entry only shows when `published` is `true` and it has a title and a price
+above zero. Without a `checkoutUrl` it shows with a disabled "Not on sale yet"
+button, because the site has no payment system of its own. The basket on the
+vintage shop is a reserve-and-pay-in-store list, which cannot work for goods
+posted from a supplier.
+
+`/api/extension` serves the public fields. `EXTENSION_FILE` points the server
+at a different file.
+
+Still to write before this page sells anything: a returns policy, and who the
+customer contacts when a parcel is late or wrong.
 
 ## Placeholder copy
 

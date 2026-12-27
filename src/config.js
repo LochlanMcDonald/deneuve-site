@@ -1,5 +1,7 @@
 'use strict';
 
+const path = require('path');
+
 /**
  * Runtime configuration. Everything here can be overridden with environment
  * variables so the same build runs locally and on Azure App Service.
@@ -18,6 +20,11 @@ const config = {
     cacheTtlMs: Number(process.env.ITEMS_CACHE_TTL_MS) || 5 * 60 * 1000,
     /** How long a stale response may still be served if upstream is down. */
     staleTtlMs: Number(process.env.ITEMS_STALE_TTL_MS) || 24 * 60 * 60 * 1000,
+  },
+
+  /** New, supplier-shipped pieces. A JSON file we edit by hand. */
+  extension: {
+    file: process.env.EXTENSION_FILE || path.join(__dirname, '..', 'data', 'extension.json'),
   },
 
   shop: {

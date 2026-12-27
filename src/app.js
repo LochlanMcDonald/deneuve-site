@@ -6,6 +6,7 @@ const compression = require('compression');
 
 const config = require('./config');
 const catalogue = require('./catalogue');
+const extension = require('./extension');
 const { securityHeaders, requestLog, staticCache } = require('./middleware');
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
@@ -51,6 +52,18 @@ function createApp({ quiet = false } = {}) {
       });
     } catch (err) {
       next(err);
+    }
+  });
+
+  /** The Extension line: new pieces shipped by a supplier. Published ones only. */
+  app.get('/api/extension', async (req, res) => {
+    try {
+      const items = await extension.getExtension();
+      res.setHeader('Cache-Control', 'no-cache');
+      res.json({ items, count: items.length, currency: config.shop.currency });
+    } catch (err) {
+      if (!quiet) console.error('[extension] could not read the product file:', err.message);
+      res.status(503).json({ items: [], count: 0, error: 'This page is temporarily unavailable.' });
     }
   });
 
