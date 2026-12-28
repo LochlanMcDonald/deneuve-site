@@ -3,214 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Extension | Deneuve</title>
-<meta name="description" content="New pieces from Deneuve. These are not vintage. A supplier makes them and posts them to you.">
-<meta name="theme-color" content="#f4e8cd" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#17170f" media="(prefers-color-scheme: dark)">
+<title>Extension</title>
+<meta name="description" content="Extension. Shop the current pieces.">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://deneuve-shop.azurewebsites.net/extension">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Deneuve">
-<meta property="og:title" content="Deneuve Extension">
-<meta property="og:description" content="New pieces, not vintage. Made and posted by a supplier.">
-<meta property="og:image" content="/assets/img/og-card.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Extension">
+<meta name="twitter:card" content="summary">
 
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="alternate icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M11 9h10v3h-6.5v2.6H20v3h-5.5V20H21v3H11z' fill='%23fff'/%3E%3C/svg%3E">
 
-<link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/fonts.css">
-<link rel="stylesheet" href="/assets/css/styles.css">
-
-<script src="/assets/js/theme.js"></script>
-<script src="/assets/js/main.js" type="module"></script>
+<link rel="stylesheet" href="/assets/css/extension.css">
+<script src="/assets/js/extension.js" type="module"></script>
 </head>
 
 <body>
-<div class="grain" aria-hidden="true"></div>
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
-  <defs>
-    <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 12.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 7H6"/>
-    </symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-      <path d="M4 7h16M4 12h16M4 17h16"/>
-    </symbol>
-    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-      <path d="M6 6l12 12M18 6 6 18"/>
-    </symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-      <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
-    </symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
-    </symbol>
-  </defs>
-</svg>
-
-<header class="site-header" id="siteHeader">
-  <div class="wrap site-header__inner">
-    <a class="brand" href="/" aria-label="Deneuve, home">
-      <img class="brand__mark" src="/assets/img/mark-small.png" alt="" width="192" height="152" fetchpriority="high">
-      <span>
-        <span class="brand__name">Deneuve</span>
-        <span class="brand__tag">Style · Alter · Repair</span>
-      </span>
-    </a>
-
-    <nav class="nav" id="primaryNav" aria-label="Primary">
-      <a class="nav__link" href="/#services">Services</a>
-      <a class="nav__link" href="/#shop">Shop</a>
-      <a class="nav__link" href="/extension" aria-current="page">Extension</a>
-      <a class="nav__link" href="/#process">How it works</a>
-      <a class="nav__link" href="/about">About</a>
-      <a class="nav__link" href="/#visit">Visit</a>
-    </nav>
-
-    <div class="header-tools">
-      <button class="icon-btn" id="themeToggle" type="button" aria-pressed="false"
-              aria-label="Switch to dark theme" title="Switch theme">
-        <svg class="theme-icon-light" aria-hidden="true"><use href="#i-moon"></use></svg>
-        <svg class="theme-icon-dark" aria-hidden="true" hidden><use href="#i-sun"></use></svg>
-      </button>
-
-      <button class="icon-btn cart-btn" id="cartToggle" type="button"
-              aria-label="Open basket" aria-expanded="false" aria-controls="cartDrawer">
-        <svg aria-hidden="true"><use href="#i-cart"></use></svg>
-        <span class="cart-btn__count" id="cartCount" hidden>0</span>
-      </button>
-
-      <button class="icon-btn nav-toggle" id="navToggle" type="button"
-              aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
-        <svg class="nav-icon-open" aria-hidden="true"><use href="#i-menu"></use></svg>
-        <svg class="nav-icon-close" aria-hidden="true" hidden><use href="#i-close"></use></svg>
-      </button>
-    </div>
+<header class="top">
+  <div class="wrap top__inner">
+    <a class="wordmark" href="/extension">Extension</a>
   </div>
 </header>
 
-<main id="main">
+<main id="main" class="wrap">
+  <h1 class="title">Extension</h1>
 
-<section class="section prose-head">
-  <div class="wrap">
-    <p class="eyebrow">Extension</p>
-    <h1 class="misprint">New pieces.<br>Not vintage.</h1>
-    <p class="lede">
-      Everything else we sell is vintage that we repaired or altered. This page is the
-      one exception. These pieces are new. A supplier makes them and posts them to you.
-    </p>
-  </div>
-</section>
+  <div class="grid" id="extensionGrid" aria-busy="true" aria-label="Products"></div>
+  <noscript><p class="note">This page needs JavaScript to load the products.</p></noscript>
 
-<section class="ext" aria-label="Extension pieces">
-  <div class="wrap">
-    <div class="grid grid--ext" id="extensionGrid" aria-busy="true"
-         aria-label="Extension pieces"><!-- populated by extension.js --></div>
-    <noscript><p>This list needs JavaScript to load.</p></noscript>
-  </div>
-</section>
-
-<div class="wrap">
-  <div class="prose">
-
-    <section class="prose__block">
-      <h2>Before you buy</h2>
-      <ul class="plain-list plain-list--arrow">
-        <li>These are new. They are not vintage.</li>
-        <li>We did not make them. We have not repaired or altered them.</li>
-        <li>The supplier posts them to you. You cannot pick them up in the shop.</li>
-        <li>You pay online. They do not go in the shop basket.</li>
-        <li>The delivery time is written on each piece. Read it before you pay.</li>
-      </ul>
-    </section>
-
-    <section class="prose__block">
-      <h2>Looking for the vintage?</h2>
-      <p>
-        The repaired and altered pieces are in the shop. That is still most of what we do.
-      </p>
-      <p>
-        <a class="btn" href="/#shop">See the shop</a>
-        <a class="btn btn--ghost" href="/about">How we work</a>
-      </p>
-    </section>
-
-  </div>
-</div>
-
+  <p class="note">Delivery time is shown on each item. Read it before you pay.</p>
 </main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer__grid">
-      <div class="footer__brand">
-        <img src="/assets/img/mark-small.png" alt="Deneuve" width="192" height="152" loading="lazy">
-        <p>We repair and alter vintage clothing, then sell it. Open since 1999.</p>
-      </div>
-
-      <nav aria-label="Shop">
-        <h2 class="footer__title">Shop</h2>
-        <ul class="footer__links">
-          <li><a href="/#shop">All pieces</a></li>
-          <li><a href="/extension">Extension</a></li>
-          <li><a href="/#services">Services</a></li>
-          <li><a href="/#process">How it works</a></li>
-        </ul>
-      </nav>
-
-      <nav aria-label="About">
-        <h2 class="footer__title">About</h2>
-        <ul class="footer__links">
-          <li><a href="/about">How we work</a></li>
-          <li><a href="/#visit">Visit us</a></li>
-          <li><a href="mailto:bench@deneuve.example">Contact</a></li>
-        </ul>
-      </nav>
-
-      <div>
-        <h2 class="footer__title">Find us</h2>
-        <address style="font-style:normal;color:color-mix(in srgb,var(--paper) 72%,transparent)">
-          128 Rue Sainte-Catherine<br>Montréal, QC<br>
-          <a href="tel:+15145550142">+1 (514) 555-0142</a>
-        </address>
-      </div>
-    </div>
-
-    <div class="colophon">
-      <p>&copy; <span id="year">2026</span> Deneuve. All rights reserved.</p>
-      <p>Set in Fraunces &amp; Jost. Printed on the web.</p>
-    </div>
-  </div>
-</footer>
-
-<div class="scrim" id="scrim" hidden></div>
-
-<div class="drawer" id="cartDrawer" aria-labelledby="cartTitle" aria-hidden="true" role="dialog" aria-modal="true">
-  <div class="drawer__head">
-    <h2 id="cartTitle">Your basket</h2>
-    <button class="icon-btn" type="button" data-close-cart aria-label="Close basket">
-      <svg aria-hidden="true"><use href="#i-close"></use></svg>
-    </button>
-  </div>
-
-  <div class="drawer__body" id="cartBody"></div>
-
-  <div class="drawer__foot">
-    <p class="cart-total"><span>Subtotal</span> <span id="cartTotal">$0.00</span></p>
-    <button class="btn btn--block" type="button" id="checkoutBtn">Reserve these pieces</button>
-    <p class="cart-note">Reserved items are held for 48 hours. Payment is taken in the shop.</p>
-  </div>
-</div>
-
-<div class="toast-stack" id="toasts" aria-live="polite" aria-atomic="false"></div>
 
 </body>
 </html>

@@ -54,13 +54,13 @@ src/
 public/
   index.html            The shop
   about.html            What the business actually is, in detail
-  extension.html        New, supplier-shipped pieces (not vintage)
+  extension.html        A separate storefront on the same domain. See below.
   404.html 500.html     Error pages
   assets/css/           styles.css (design system) + fonts.css (self-hosted faces)
-  assets/js/            theme.js (pre-paint) + ES modules: util, ui, cart, shop, extension, forms
+  assets/js/            theme.js (pre-paint) + ES modules: util, ui, cart, shop, forms
   assets/fonts/         Fraunces, Jost, Alfa Slab One — woff2, latin + latin-ext
   assets/img/           Derived web images. Generated; do not edit by hand.
-data/extension.json     The Extension products. Edited by hand.
+data/extension.json     Products for /extension. Edited by hand.
 artwork/                Full-resolution masters. Not served.
 tools/build-assets.py   Regenerates public/assets/img/ from artwork/
 test/                   node:test suites and a sample catalogue fixture
@@ -118,10 +118,22 @@ favicons and the social card. This took the two logo files from 4.9 MB to
 
 ## The Extension page
 
-`/extension` lists new pieces that a supplier ships straight to the buyer. It
-is separate from the vintage catalogue and says so on the page.
+`/extension` is a separate storefront. It has nothing to do with Deneuve; it
+only reuses the domain and the server. It loads none of the Deneuve styles,
+scripts, fonts or artwork, and the Deneuve pages do not link to it.
 
-Products live in `data/extension.json`. One entry per product:
+```
+public/extension.html             The page
+public/assets/css/extension.css   Its own stylesheet
+public/assets/js/extension.js     Its own script, no shared imports
+src/extension.js                  Reads the product file, returns the public fields
+data/extension.json               The products. Edited by hand.
+```
+
+The page name "Extension" is a working title taken from the URL. It appears in
+`extension.html` (title, wordmark, heading).
+
+One entry per product in `data/extension.json`:
 
 | Field | What it is |
 | --- | --- |
@@ -132,14 +144,12 @@ Products live in `data/extension.json`. One entry per product:
 | `options` | Sizes or colours, as a list of strings. |
 | `delivery` | Delivery time in plain words, for example `Two to three weeks`. |
 | `checkoutUrl` | An `https://` payment link. The Buy button goes there. |
-| `available` | `false` shows the piece as sold out. |
+| `available` | `false` shows the product as sold out. |
 | `supplier` | Private. Where it is bought and what it costs. Never sent to the browser. |
 
 An entry only shows when `published` is `true` and it has a title and a price
-above zero. Without a `checkoutUrl` it shows with a disabled "Not on sale yet"
-button, because the site has no payment system of its own. The basket on the
-vintage shop is a reserve-and-pay-in-store list, which cannot work for goods
-posted from a supplier.
+above zero. Without a `checkoutUrl` it shows with a disabled "Coming soon"
+button, because there is no payment system on this server.
 
 `/api/extension` serves the public fields. `EXTENSION_FILE` points the server
 at a different file.

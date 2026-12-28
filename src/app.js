@@ -55,7 +55,7 @@ function createApp({ quiet = false } = {}) {
     }
   });
 
-  /** The Extension line: new pieces shipped by a supplier. Published ones only. */
+  /** Products for the standalone /extension storefront. Published ones only. */
   app.get('/api/extension', async (req, res) => {
     try {
       const items = await extension.getExtension();

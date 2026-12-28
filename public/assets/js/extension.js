@@ -1,21 +1,16 @@
 /**
- * The Extension page: new pieces that a supplier ships for us.
+ * The Extension page. A standalone storefront that shares this domain with
+ * the Deneuve site but none of its code, so this file imports nothing.
  *
- * These are not reserved through the basket like the vintage rail. Each one
- * is paid for online through its own payment link, because it is posted to
- * the buyer and never passes through the shop.
+ * Products come from /api/extension. Each one is paid for through its own
+ * payment link. Text is always set with textContent, and image and payment
+ * URLs are checked before they are used.
  */
 
-import { $, money } from './util.js';
-import { safeImageUrl, swatch, stateBlock, renderSkeletons } from './shop.js';
+const grid = document.getElementById('extensionGrid');
 
-const grid = $('#extensionGrid');
-let currency = 'CAD';
-
-const setBusy = (busy) => grid?.setAttribute('aria-busy', String(busy));
-
-/** Payment links leave the site, so only https ones are ever rendered. */
-function safeCheckoutUrl(value) {
+/** A payment link leaves the site, so only https is ever rendered. */
+function httpsUrl(value) {
   try {
     const url = new URL(String(value || ''));
     return url.protocol === 'https:' ? url.href : '';
@@ -24,137 +19,129 @@ function safeCheckoutUrl(value) {
   }
 }
 
+/** Images are either our own files or https URLs. */
+function imageUrl(value) {
+  const raw = String(value || '').trim();
+  if (/^\/(?!\/)/.test(raw)) return raw;
+  return httpsUrl(raw);
+}
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function money(value, currency) {
+  try {
+    return new Intl.NumberFormat('en-CA', { style: 'currency', currency }).format(value);
+  } catch {
+    return `$${Number(value).toFixed(2)}`;
+  }
+}
+
+function state(title, body) {
+  const wrap = el('div', 'state');
+  wrap.append(el('h2', '', title), el('p', '', body));
+  return wrap;
+}
+
+function blank(title) {
+  return el('div', 'item__blank', (title.trim()[0] || '?').toUpperCase());
+}
+
+function metaRow(label, value) {
+  const row = el('div');
+  row.append(el('dt', '', label), el('dd', '', value));
+  return row;
+}
+
+function card(item, currency) {
+  const node = el('article', 'item');
+
+  const media = el('div', 'item__media');
+  if (item.imageUrl) {
+    const img = el('img');
+    img.src = item.imageUrl;
+    img.alt = item.title;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.addEventListener('error', () => img.replaceWith(blank(item.title)), { once: true });
+    media.append(img);
+  } else {
+    media.append(blank(item.title));
+  }
+
+  const body = el('div', 'item__body');
+  body.append(el('h2', 'item__title', item.title));
+  if (item.description) body.append(el('p', 'item__desc', item.description));
+
+  const meta = el('dl', 'item__meta');
+  if (item.options.length) meta.append(metaRow('Options', item.options.join(', ')));
+  if (item.delivery) meta.append(metaRow('Delivery', item.delivery));
+  if (meta.children.length) body.append(meta);
+
+  const foot = el('div', 'item__foot');
+  foot.append(el('p', 'item__price', money(item.price, currency)));
+
+  let action;
+  if (item.available && item.checkoutUrl) {
+    action = el('a', 'btn', 'Buy');
+    action.href = item.checkoutUrl;
+    action.rel = 'noopener';
+    action.setAttribute('aria-label', `Buy ${item.title}`);
+  } else {
+    action = el('button', 'btn', item.available ? 'Coming soon' : 'Sold out');
+    action.type = 'button';
+    action.disabled = true;
+  }
+  foot.append(action);
+
+  body.append(foot);
+  node.append(media, body);
+  return node;
+}
+
 async function load() {
-  setBusy(true);
-  renderSkeletons(2, grid);
+  grid.setAttribute('aria-busy', 'true');
+  grid.replaceChildren(el('div', 'ghost'), el('div', 'ghost'));
 
   try {
     const res = await fetch('/api/extension', { headers: { accept: 'application/json' } });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
 
-    currency = data.currency || 'CAD';
-    const items = (Array.isArray(data.items) ? data.items : []).map((it) => ({
-      ...it,
-      title: String(it.title ?? ''),
-      imageUrl: safeImageUrl(it.imageUrl),
-      checkoutUrl: safeCheckoutUrl(it.checkoutUrl),
-      price: Number.isFinite(it.price) ? it.price : null,
-      options: Array.isArray(it.options) ? it.options.map(String) : [],
-    }));
+    const currency = data.currency || 'CAD';
+    const items = (Array.isArray(data.items) ? data.items : [])
+      .map((it) => ({
+        title: String(it.title ?? ''),
+        description: String(it.description ?? ''),
+        price: Number(it.price),
+        imageUrl: imageUrl(it.imageUrl),
+        options: Array.isArray(it.options) ? it.options.map(String) : [],
+        delivery: String(it.delivery ?? ''),
+        checkoutUrl: httpsUrl(it.checkoutUrl),
+        available: it.available !== false,
+      }))
+      .filter((it) => it.title && Number.isFinite(it.price));
 
     if (!items.length) {
-      grid.replaceChildren(
-        stateBlock('Nothing up yet', 'We are still setting this page up. Check back soon.')
-      );
+      grid.replaceChildren(state('Nothing here yet', 'Check back soon.'));
       return;
     }
-
-    const frag = document.createDocumentFragment();
-    items.forEach((item) => frag.append(buildCard(item)));
-    grid.replaceChildren(frag);
+    grid.replaceChildren(...items.map((it) => card(it, currency)));
   } catch (err) {
     console.error('[extension] could not load:', err);
-    renderError();
+    const block = state('Something went wrong', 'The products did not load.');
+    const retry = el('button', 'btn', 'Try again');
+    retry.type = 'button';
+    retry.addEventListener('click', load);
+    block.append(retry);
+    grid.replaceChildren(block);
   } finally {
-    setBusy(false);
+    grid.setAttribute('aria-busy', 'false');
   }
 }
 
-function renderError() {
-  const block = stateBlock('This page is stuck', 'We could not load these pieces just now.');
-  const retry = document.createElement('button');
-  retry.type = 'button';
-  retry.className = 'btn btn--sm';
-  retry.textContent = 'Try again';
-  retry.addEventListener('click', load);
-  block.append(retry);
-  grid.replaceChildren(block);
-}
-
-function metaRow(label, value) {
-  const row = document.createElement('div');
-  const dt = document.createElement('dt');
-  dt.textContent = label;
-  const dd = document.createElement('dd');
-  dd.textContent = value;
-  row.append(dt, dd);
-  return row;
-}
-
-function buildCard(item) {
-  const card = document.createElement('article');
-  card.className = 'card card--ext';
-
-  const media = document.createElement('div');
-  media.className = 'card__media';
-  if (item.imageUrl) {
-    const img = document.createElement('img');
-    img.src = item.imageUrl;
-    img.alt = item.title;
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    img.addEventListener('error', () => img.replaceWith(swatch(item.title)), { once: true });
-    media.append(img);
-  } else {
-    media.append(swatch(item.title));
-  }
-
-  const badge = document.createElement('span');
-  badge.className = 'card__badge';
-  badge.textContent = 'New, not vintage';
-  media.append(badge);
-
-  const body = document.createElement('div');
-  body.className = 'card__body';
-
-  const title = document.createElement('h3');
-  title.className = 'card__title';
-  title.textContent = item.title;
-  body.append(title);
-
-  if (item.description) {
-    const desc = document.createElement('p');
-    desc.className = 'card__desc card__desc--full';
-    desc.textContent = item.description;
-    body.append(desc);
-  }
-
-  const meta = document.createElement('dl');
-  meta.className = 'card__meta';
-  if (item.options.length) meta.append(metaRow('Comes in', item.options.join(', ')));
-  if (item.delivery) meta.append(metaRow('Delivery', item.delivery));
-  if (meta.children.length) body.append(meta);
-
-  const foot = document.createElement('div');
-  foot.className = 'card__foot';
-
-  const price = document.createElement('p');
-  price.className = 'card__price';
-  price.textContent = money(item.price, currency);
-
-  let action;
-  if (item.available && item.checkoutUrl) {
-    action = document.createElement('a');
-    action.href = item.checkoutUrl;
-    action.rel = 'noopener';
-    action.textContent = 'Buy';
-    action.setAttribute('aria-label', `Buy ${item.title}`);
-  } else {
-    action = document.createElement('button');
-    action.type = 'button';
-    action.disabled = true;
-    action.textContent = item.available ? 'Not on sale yet' : 'Sold out';
-  }
-  action.className = 'btn btn--sm';
-
-  foot.append(price, action);
-  body.append(foot);
-  card.append(media, body);
-  return card;
-}
-
-export function initExtension() {
-  if (!grid) return;
-  load();
-}
+if (grid) load();

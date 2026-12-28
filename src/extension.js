@@ -4,10 +4,11 @@ const fs = require('fs/promises');
 const config = require('./config');
 
 /**
- * The Extension line: new pieces bought from a supplier and shipped by them.
+ * Extension: a separate storefront that shares this domain and server with
+ * the Deneuve site, and nothing else. Its products are bought from a supplier
+ * and shipped by them.
  *
- * Unlike the vintage catalogue this is a file we own (data/extension.json),
- * edited by hand. Each entry carries private supplier details (where we buy
+ * The product list is a file we own (data/extension.json), edited by hand. Each entry carries private supplier details (where we buy
  * it, what it costs us) next to the public listing, so nothing is passed
  * through as-is: `toPublic` builds the customer-facing shape field by field.
  */

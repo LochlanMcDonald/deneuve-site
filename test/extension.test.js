@@ -71,7 +71,9 @@ test('GET /api/extension and the page itself are served', async () => {
     const page = await fetch(`${base}/extension`);
     assert.equal(page.status, 200);
     const html = await page.text();
-    assert.match(html, /<title>Extension \| Deneuve<\/title>/);
+    assert.match(html, /<title>Extension<\/title>/);
+    // A separate storefront: it must not pull in the Deneuve site's assets.
+    assert.doesNotMatch(html, /Deneuve|styles\.css|main\.js|mark-small/);
     assert.match(html, /id="extensionGrid"/);
   } finally {
     server.close();

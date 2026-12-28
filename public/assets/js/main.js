@@ -6,7 +6,6 @@
 import { initTheme, initHeader, initReveal, initDates } from './ui.js';
 import { initCart } from './cart.js';
 import { initShop } from './shop.js';
-import { initExtension } from './extension.js';
 import { initForm } from './forms.js';
 
 function boot() {
@@ -16,7 +15,6 @@ function boot() {
   initDates();
   initCart();
   initShop();
-  initExtension();
   initForm();
 }
 

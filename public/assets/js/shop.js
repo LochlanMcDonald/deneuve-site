@@ -24,7 +24,7 @@ const state = { query: '', category: 'all', sort: 'featured' };
  * Only ever hand a vetted URL to an <img>: http(s), or a non-SVG data:image.
  * SVG is excluded because it is the one image format with a script surface.
  */
-export function safeImageUrl(value) {
+function safeImageUrl(value) {
   if (!value) return '';
   const raw = String(value).trim();
 
@@ -142,9 +142,9 @@ function renderFilters() {
 
 /* ------------------------------------------------------------- rendering */
 
-export function renderSkeletons(n, target = grid) {
-  if (!target) return;
-  target.replaceChildren();
+function renderSkeletons(n) {
+  if (!grid) return;
+  grid.replaceChildren();
   for (let i = 0; i < n; i += 1) {
     const el = document.createElement('div');
     el.className = 'skeleton';
@@ -155,11 +155,11 @@ export function renderSkeletons(n, target = grid) {
       '<div class="skeleton__line"></div>' +
       '<div class="skeleton__line skeleton__line--short"></div>' +
       '</div>';
-    target.append(el);
+    grid.append(el);
   }
 }
 
-export function stateBlock(title, body, withReset = false) {
+function stateBlock(title, body, withReset = false) {
   const wrap = document.createElement('div');
   wrap.className = 'state';
   wrap.style.gridColumn = '1 / -1';
@@ -218,7 +218,7 @@ function renderError() {
 }
 
 /** Fallback artwork: the piece's initial printed on a swatch. */
-export function swatch(title) {
+function swatch(title) {
   const el = document.createElement('div');
   el.className = 'card__swatch';
   const span = document.createElement('span');

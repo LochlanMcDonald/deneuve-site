@@ -1,0 +1,187 @@
+/* Extension: a standalone storefront page. It shares the domain with the
+   Deneuve site and nothing else, so it has its own stylesheet and loads none
+   of that site's styles, fonts or artwork. */
+
+:root {
+  --bg: #fafaf8;
+  --surface: #ffffff;
+  --sunk: #efeeea;
+  --text: #111111;
+  --muted: #5d5d58;
+  --line: #deddd7;
+  --btn: #111111;
+  --btn-text: #ffffff;
+  --radius: 14px;
+  --gutter: clamp(1.1rem, 4vw, 2.5rem);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e0e0e;
+    --surface: #181818;
+    --sunk: #222222;
+    --text: #f4f4f1;
+    --muted: #a5a5a0;
+    --line: #2e2e2e;
+    --btn: #f4f4f1;
+    --btn-text: #111111;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, p, dl, dd { margin: 0; }
+img { display: block; max-width: 100%; }
+
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; border-radius: 4px; }
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.6rem 1rem;
+  background: var(--btn);
+  color: var(--btn-text);
+  border-radius: 8px;
+  z-index: 10;
+}
+.skip:focus { top: 1rem; }
+
+.wrap { width: 100%; max-width: 70rem; margin-inline: auto; padding-inline: var(--gutter); }
+
+.top { border-bottom: 1px solid var(--line); }
+.top__inner { display: flex; align-items: center; min-height: 3.75rem; }
+
+.wordmark {
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  color: inherit;
+  text-decoration: none;
+}
+
+.title {
+  font-size: clamp(2.6rem, 9vw, 5.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  padding-block: clamp(2.5rem, 8vw, 5rem) clamp(1.75rem, 5vw, 3rem);
+}
+
+/* ------------------------------------------------------------------ grid */
+
+.grid {
+  display: grid;
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+@media (min-width: 560px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.item {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.item__media {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--sunk);
+}
+.item__media img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Shown when an item has no photo, or its photo fails to load. */
+.item__blank {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 4rem;
+  font-weight: 800;
+  color: var(--muted);
+  opacity: 0.45;
+}
+
+.item__body { display: grid; gap: 0.5rem; padding: 1.1rem 1.15rem 1.2rem; flex: 1; }
+
+.item__title { font-size: 1.15rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+.item__desc { color: var(--muted); font-size: 0.95rem; }
+
+.item__meta { display: grid; gap: 0.25rem; font-size: 0.9rem; }
+.item__meta > div { display: grid; grid-template-columns: 5.25rem 1fr; gap: 0.5rem; }
+.item__meta dt { color: var(--muted); }
+
+.item__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.6rem;
+}
+
+.item__price { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--btn);
+  color: var(--btn-text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+.btn:hover { opacity: 0.85; }
+.btn:disabled { background: var(--sunk); color: var(--muted); cursor: not-allowed; opacity: 1; }
+
+/* ---------------------------------------------------------------- states */
+
+.state {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+}
+.state h2 { font-size: 1.3rem; letter-spacing: -0.01em; }
+.state p { color: var(--muted); }
+
+.ghost { aspect-ratio: 4 / 5; border-radius: var(--radius); background: var(--sunk); }
+
+.note {
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding-block: clamp(1.75rem, 5vw, 3rem) clamp(3rem, 8vw, 5rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ghost { animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.5; } }
+}
