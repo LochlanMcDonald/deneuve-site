@@ -1,16 +1,18 @@
 'use strict';
 
 const fs = require('fs/promises');
+const path = require('path');
 const config = require('./config');
 
 /**
- * Tech: a separate storefront that shares this domain and server with
- * the Deneuve site, and nothing else. Its products are bought from a supplier
- * and shipped by them.
+ * Standalone storefront pages (/tech, /quran, ...). They share this domain and
+ * server with the Deneuve site, and nothing else. Their products are bought
+ * from a supplier and shipped by them.
  *
- * The product list is a file we own (data/tech.json), edited by hand. Each entry carries private supplier details (where we buy
- * it, what it costs us) next to the public listing, so nothing is passed
- * through as-is: `toPublic` builds the customer-facing shape field by field.
+ * Each page has one product file we own, data/stores/<name>.json, edited by
+ * hand. An entry carries private supplier details (where we buy it, what it
+ * costs us) next to the public listing, so nothing is passed through as-is:
+ * `toPublic` builds the customer-facing shape field by field.
  */
 
 /** A payment link must be https. Anything else is dropped. */
@@ -44,15 +46,21 @@ function option(raw) {
 
 /**
  * Turns a stored entry into a public listing, or null if it is not ready.
- * An entry is only listed when it is marked published and has a title and a
- * real price, so a half-filled draft can never reach the page.
+ * An entry is only listed when it is marked published and has a title, so a
+ * half-filled draft can never reach the page. The price may be left as null,
+ * in which case the page shows none and the buyer sees it at checkout. A price
+ * that is set but is not a number above zero is a mistake, and hides the entry.
  */
 function toPublic(raw) {
   if (!raw || raw.published !== true) return null;
 
   const title = text(raw.title);
-  const price = raw.price;
-  if (!title || typeof price !== 'number' || !Number.isFinite(price) || price <= 0) return null;
+  if (!title) return null;
+
+  const price = raw.price ?? null;
+  if (price !== null && (typeof price !== 'number' || !Number.isFinite(price) || price <= 0)) {
+    return null;
+  }
 
   const images = (Array.isArray(raw.images) ? raw.images : []).map(imageRef).filter(Boolean);
 
@@ -70,13 +78,19 @@ function toPublic(raw) {
   };
 }
 
-/** Reads the file fresh each time. It is tiny, and edits show up at once. */
-async function getProducts(file = config.tech.file) {
+/**
+ * The published products for one page, or null if there is no such page.
+ * Reads the file fresh each time. It is tiny, and edits show up at once.
+ */
+async function getProducts(name, dir = config.stores.dir) {
+  // The name comes from the URL, so it must never be able to leave `dir`.
+  if (!/^[a-z0-9][a-z0-9-]{0,40}$/.test(String(name))) return null;
+
   let body;
   try {
-    body = await fs.readFile(file, 'utf8');
+    body = await fs.readFile(path.join(dir, `${name}.json`), 'utf8');
   } catch (err) {
-    if (err.code === 'ENOENT') return [];
+    if (err.code === 'ENOENT') return null;
     throw err;
   }
   const data = JSON.parse(body);

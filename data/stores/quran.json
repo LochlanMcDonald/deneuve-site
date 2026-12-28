@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "id": "quran-made-simple",
+      "published": true,
+      "title": "Holy Quran: Made Simple and Illustrated",
+      "description": "The Quran in simple English, set out juz by juz, with colour illustrations and short explanations.",
+      "features": [
+        "Simplified English translation",
+        "Full colour illustrations",
+        "Organised by juz, in short sections",
+        "Short, story-led explanations",
+        "14.5 cm x 22 cm"
+      ],
+      "price": null,
+      "images": [
+        "/assets/quran/cover.webp",
+        "/assets/quran/features.webp",
+        "/assets/quran/hands.webp",
+        "/assets/quran/explore.webp"
+      ],
+      "options": [],
+      "checkoutUrl": "https://buy.stripe.com/28E6oJ6V5co2cYW2Fo2Nq04",
+      "available": true,
+      "supplier": {
+        "name": "",
+        "itemId": "",
+        "url": "",
+        "cost": null
+      }
+    }
+  ]
+}

@@ -49,18 +49,18 @@ src/
   app.js                Builds the Express app (separate so tests can mount it)
   config.js             Environment-driven settings
   catalogue.js          Upstream fetch, normalisation, in-memory cache
-  tech.js               Reads data/tech.json, returns the public listing
+  stores.js             Reads data/stores/<name>.json, returns the public listing
   middleware.js         Security headers, request log, static cache policy
 public/
   index.html            The shop
   about.html            What the business actually is, in detail
-  tech.html             A separate storefront on the same domain. See below.
+  tech.html quran.html  Separate storefronts on the same domain. See below.
   404.html 500.html     Error pages
   assets/css/           styles.css (design system) + fonts.css (self-hosted faces)
   assets/js/            theme.js (pre-paint) + ES modules: util, ui, cart, shop, forms
   assets/fonts/         Fraunces, Jost, Alfa Slab One — woff2, latin + latin-ext
   assets/img/           Derived web images. Generated; do not edit by hand.
-data/tech.json          Products for /tech. Edited by hand.
+data/stores/            Products for /tech and /quran. Edited by hand.
 artwork/                Full-resolution masters. Not served.
 tools/build-assets.py   Regenerates public/assets/img/ from artwork/
 test/                   node:test suites and a sample catalogue fixture
@@ -116,49 +116,54 @@ light backgrounds), trims, resizes, quantises, and writes PNG and WebP plus
 favicons and the social card. This took the two logo files from 4.9 MB to
 56 kB. The script prints which format won for each image; reference that one.
 
-## The Tech page
+## The standalone store pages
 
-`/tech` is a separate storefront. It has nothing to do with Deneuve; it
-only reuses the domain and the server. It loads none of the Deneuve styles,
-scripts, fonts or artwork, and the Deneuve pages do not link to it.
+`/tech` and `/quran` are separate storefronts. They have nothing to do with
+Deneuve; they only reuse the domain and the server. They load none of the
+Deneuve styles, scripts, fonts or artwork, and the Deneuve pages do not link
+to them.
 
 ```
-public/tech.html             The page
-public/assets/css/tech.css   Its own stylesheet
-public/assets/js/tech.js     Its own script, no shared imports
-src/tech.js                  Reads the product file, returns the public fields
-data/tech.json               The products. Edited by hand.
-public/assets/tech/          Product photos
+public/tech.html  public/quran.html   The pages
+public/assets/css/store.css           One stylesheet for all of them
+public/assets/js/store.js             One script, no shared imports
+public/assets/tech/  assets/quran/    Product photos
+src/stores.js                         Reads a product file, returns the public fields
+data/stores/tech.json  quran.json     The products. Edited by hand.
 ```
 
-The page name "Tech" is a working title taken from the URL. It appears in
-`tech.html` (title, wordmark, heading).
+To add another page, copy `quran.html` to `<name>.html`, change its title,
+heading and `data-store="<name>"`, and add `data/stores/<name>.json`. The look
+comes from `data-theme` on `<html>`: leave it off for the plain black and
+white look, or add a colour block for it at the top of `store.css`.
 
-One entry per product in `data/tech.json`:
+The page names "Tech" and "Quran" are working titles taken from the URLs.
+
+One entry per product in a product file:
 
 | Field | What it is |
 | --- | --- |
 | `published` | `true` puts it on the page. Anything else keeps it hidden. |
 | `title`, `description` | What the customer reads. |
 | `features` | Short points, as a list of strings. Shown as a bullet list. |
-| `price` | A number, in CAD. This is the selling price, not the supplier cost. |
-| `images` | Paths under `/assets/tech/` or `https://` URLs. The first is the main photo; the rest are thumbnails. |
+| `price` | A number, in CAD. The selling price, not the supplier cost. `null` shows no price; the buyer sees it at checkout. |
+| `images` | Paths under `/assets/` or `https://` URLs. The first is the main photo; the rest are thumbnails. |
 | `options` | Sizes or colours. A plain string, or `{ "name": "Black", "available": false }` to show it greyed out. |
 | `checkoutUrl` | An `https://` payment link. The Buy button goes there. |
 | `available` | `false` shows the product as sold out. |
 | `supplier` | Private. Where it is bought and what it costs. Never sent to the browser. |
 
-An entry only shows when `published` is `true` and it has a title and a price
-above zero. Without a `checkoutUrl` it shows with a disabled "Coming soon"
-button, because there is no payment system on this server.
+An entry only shows when `published` is `true` and it has a title. Without a
+`checkoutUrl` it shows with a disabled "Coming soon" button, because there is
+no payment system on this server.
 
 When only one product is published it is laid out full width, photos on the
 left and details on the right. Two or more go in a grid.
 
-`/api/tech` serves the public fields. `TECH_FILE` points the server
-at a different file.
+`/api/store/<name>` serves the public fields. `STORES_DIR` points the server at
+a different folder of product files.
 
-Still to write before this page sells anything: a returns policy, and who the
+Still to write before these pages sell much: a returns policy, and who the
 customer contacts when a parcel is late or wrong.
 
 ## Placeholder copy

@@ -1,6 +1,9 @@
-/* Tech: a standalone storefront page. It shares the domain with the
-   Deneuve site and nothing else, so it has its own stylesheet and loads none
-   of that site's styles, fonts or artwork. */
+/* The standalone storefront pages (/tech, /quran). They share the domain with
+   the Deneuve site and nothing else, so they have their own stylesheet and
+   load none of that site's styles, fonts or artwork.
+
+   Each page sets data-theme on <html>. The default is the plain black-and-white
+   look; a theme only changes colours and the heading typeface. */
 
 :root {
   --bg: #fafaf8;
@@ -13,6 +16,9 @@
   --btn-text: #ffffff;
   --radius: 14px;
   --gutter: clamp(1.1rem, 4vw, 2.5rem);
+  --display: inherit;
+  --display-weight: 800;
+  --display-tracking: -0.045em;
   color-scheme: light dark;
 }
 
@@ -26,6 +32,34 @@
     --line: #2e2e2e;
     --btn: #f4f4f1;
     --btn-text: #111111;
+  }
+}
+
+/* Quran: warm paper, the brown and gold of the book's cover, a serif heading. */
+:root[data-theme='quran'] {
+  --bg: #f7f0e4;
+  --surface: #fffaf1;
+  --sunk: #efe3d0;
+  --text: #2a1a10;
+  --muted: #6b5645;
+  --line: #e0d0b8;
+  --btn: #8a3d1c;
+  --btn-text: #fffaf1;
+  --display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --display-weight: 700;
+  --display-tracking: -0.02em;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='quran'] {
+    --bg: #1a120c;
+    --surface: #241911;
+    --sunk: #2f2218;
+    --text: #f6ead8;
+    --muted: #b9a58e;
+    --line: #3d2d20;
+    --btn: #e2b659;
+    --btn-text: #1a120c;
   }
 }
 
@@ -66,6 +100,7 @@ img { display: block; max-width: 100%; }
 .top__inner { display: flex; align-items: center; min-height: 3.75rem; }
 
 .wordmark {
+  font-family: var(--display);
   font-weight: 700;
   font-size: 1.05rem;
   letter-spacing: -0.01em;
@@ -75,9 +110,10 @@ img { display: block; max-width: 100%; }
 
 .title {
   font-size: clamp(2.6rem, 9vw, 5.5rem);
-  font-weight: 800;
+  font-family: var(--display);
+  font-weight: var(--display-weight);
   line-height: 0.95;
-  letter-spacing: -0.045em;
+  letter-spacing: var(--display-tracking);
   padding-block: clamp(2.5rem, 8vw, 5rem) clamp(1.75rem, 5vw, 3rem);
 }
 
@@ -147,7 +183,7 @@ img { display: block; max-width: 100%; }
 
 .item__body { display: grid; gap: 0.5rem; padding: 1.1rem 1.15rem 1.2rem; flex: 1; }
 
-.item__title { font-size: 1.15rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+.item__title { font-family: var(--display); font-size: 1.15rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
 .item__desc { color: var(--muted); font-size: 0.95rem; }
 
 .item__features { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.25rem; font-size: 0.95rem; }
@@ -192,6 +228,8 @@ img { display: block; max-width: 100%; }
   margin-top: auto;
   padding-top: 0.6rem;
 }
+
+.item__foot > .btn:only-child { flex: 1; }
 
 .item__price { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; }
 

@@ -22,6 +22,7 @@
     },
     { "id": "draft", "published": false, "title": "Draft", "price": 10 },
     { "id": "no-price", "published": true, "title": "No price", "price": null },
+    { "id": "zero-price", "published": true, "title": "Zero price", "price": 0 },
     { "id": "no-title", "published": true, "title": "  ", "price": 10 },
     { "id": "string-price", "published": true, "title": "String price", "price": "10" }
   ]

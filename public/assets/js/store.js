@@ -1,13 +1,15 @@
 /**
- * The Tech page. A standalone storefront that shares this domain with
- * the Deneuve site but none of its code, so this file imports nothing.
+ * The standalone storefront pages (/tech, /quran). They share this domain
+ * with the Deneuve site but none of its code, so this file imports nothing.
  *
- * Products come from /api/tech. Each one is paid for through its own
+ * The page says which products it wants with data-store on its grid, and they
+ * come from /api/store/<name>. Each one is paid for through its own
  * payment link. Text is always set with textContent, and image and payment
  * URLs are checked before they are used.
  */
 
 const grid = document.getElementById('productGrid');
+const store = grid?.dataset.store || '';
 
 /** A payment link leaves the site, so only https is ever rendered. */
 function httpsUrl(value) {
@@ -136,7 +138,8 @@ function card(item, currency) {
   if (meta.children.length) body.append(meta);
 
   const foot = el('div', 'item__foot');
-  foot.append(el('p', 'item__price', money(item.price, currency)));
+  // No price on file: the buyer sees it at checkout, so the button stands alone.
+  if (item.price !== null) foot.append(el('p', 'item__price', money(item.price, currency)));
 
   let action;
   if (item.available && item.checkoutUrl) {
@@ -161,7 +164,9 @@ async function load() {
   grid.replaceChildren(el('div', 'ghost'), el('div', 'ghost'));
 
   try {
-    const res = await fetch('/api/tech', { headers: { accept: 'application/json' } });
+    const res = await fetch(`/api/store/${encodeURIComponent(store)}`, {
+      headers: { accept: 'application/json' },
+    });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
 
@@ -170,7 +175,7 @@ async function load() {
       .map((it) => ({
         title: String(it.title ?? ''),
         description: String(it.description ?? ''),
-        price: Number(it.price),
+        price: Number.isFinite(it.price) ? it.price : null,
         images: (Array.isArray(it.images) ? it.images : []).map(imageUrl).filter(Boolean),
         features: Array.isArray(it.features) ? it.features.map(String) : [],
         options: (Array.isArray(it.options) ? it.options : [])
@@ -179,7 +184,7 @@ async function load() {
         checkoutUrl: httpsUrl(it.checkoutUrl),
         available: it.available !== false,
       }))
-      .filter((it) => it.title && Number.isFinite(it.price));
+      .filter((it) => it.title);
 
     if (!items.length) {
       grid.replaceChildren(state('Nothing here yet', 'Check back soon.'));
@@ -189,7 +194,7 @@ async function load() {
     grid.classList.toggle('grid--solo', items.length === 1);
     grid.replaceChildren(...items.map((it) => card(it, currency)));
   } catch (err) {
-    console.error('[tech] could not load:', err);
+    console.error('[store] could not load:', err);
     const block = state('Something went wrong', 'The products did not load.');
     const retry = el('button', 'btn', 'Try again');
     retry.type = 'button';
@@ -201,4 +206,4 @@ async function load() {
   }
 }
 
-if (grid) load();
+if (grid && store) load();
