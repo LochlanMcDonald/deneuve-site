@@ -5,6 +5,7 @@
       "published": true,
       "title": "Sample piece one",
       "description": "A made-up entry used only by the tests.",
+      "features": ["First point", "", "Second point"],
       "price": 48,
       "images": ["/assets/img/mark-small.png", "javascript:alert(1)", "https://img.example.test/one.jpg"],
       "options": ["Small", "Medium", ""],

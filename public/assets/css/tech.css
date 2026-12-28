@@ -101,12 +101,37 @@ img { display: block; max-width: 100%; }
   overflow: hidden;
 }
 
+.item__gallery { min-width: 0; }
+
 .item__media {
   position: relative;
   aspect-ratio: 1;
   background: var(--sunk);
 }
 .item__media img { width: 100%; height: 100%; object-fit: cover; }
+
+.item__thumbs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.4rem;
+  padding: 0.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.item__thumb {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: var(--sunk);
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.15s ease;
+}
+.item__thumb:hover { opacity: 1; }
+.item__thumb[aria-pressed='true'] { border-color: var(--text); opacity: 1; }
+.item__thumb img { width: 100%; height: 100%; object-fit: cover; }
 
 /* Shown when an item has no photo, or its photo fails to load. */
 .item__blank {
@@ -124,6 +149,8 @@ img { display: block; max-width: 100%; }
 
 .item__title { font-size: 1.15rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
 .item__desc { color: var(--muted); font-size: 0.95rem; }
+
+.item__features { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.25rem; font-size: 0.95rem; }
 
 .item__meta { display: grid; gap: 0.25rem; font-size: 0.9rem; }
 .item__meta > div { display: grid; grid-template-columns: 5.25rem 1fr; gap: 0.5rem; }
@@ -158,6 +185,20 @@ img { display: block; max-width: 100%; }
 }
 .btn:hover { opacity: 0.85; }
 .btn:disabled { background: var(--sunk); color: var(--muted); cursor: not-allowed; opacity: 1; }
+
+/* A single product: photos on the left, details on the right. */
+@media (min-width: 800px) {
+  .grid--solo { grid-template-columns: minmax(0, 1fr); }
+  .grid--solo .item { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+  .grid--solo .item__gallery { border-right: 1px solid var(--line); }
+  .grid--solo .item__body { align-content: start; gap: 0.9rem; padding: clamp(1.5rem, 3.5vw, 2.75rem); }
+  .grid--solo .item__title { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.025em; line-height: 1.1; }
+  .grid--solo .item__desc,
+  .grid--solo .item__features { font-size: 1.02rem; }
+  .grid--solo .item__price { font-size: 1.6rem; }
+  .grid--solo .item__foot { margin-top: 0.5rem; }
+}
+@media (max-width: 799px) { .grid--solo { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------------------------------------------------------------- states */
 

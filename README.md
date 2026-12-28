@@ -128,6 +128,7 @@ public/assets/css/tech.css   Its own stylesheet
 public/assets/js/tech.js     Its own script, no shared imports
 src/tech.js                  Reads the product file, returns the public fields
 data/tech.json               The products. Edited by hand.
+public/assets/tech/          Product photos
 ```
 
 The page name "Tech" is a working title taken from the URL. It appears in
@@ -139,8 +140,9 @@ One entry per product in `data/tech.json`:
 | --- | --- |
 | `published` | `true` puts it on the page. Anything else keeps it hidden. |
 | `title`, `description` | What the customer reads. |
+| `features` | Short points, as a list of strings. Shown as a bullet list. |
 | `price` | A number, in CAD. This is the selling price, not the supplier cost. |
-| `images` | Paths under `/assets/img/` or `https://` URLs. The first one is shown. |
+| `images` | Paths under `/assets/tech/` or `https://` URLs. The first is the main photo; the rest are thumbnails. |
 | `options` | Sizes or colours, as a list of strings. |
 | `delivery` | Delivery time in plain words, for example `Two to three weeks`. |
 | `checkoutUrl` | An `https://` payment link. The Buy button goes there. |
@@ -150,6 +152,9 @@ One entry per product in `data/tech.json`:
 An entry only shows when `published` is `true` and it has a title and a price
 above zero. Without a `checkoutUrl` it shows with a disabled "Coming soon"
 button, because there is no payment system on this server.
+
+When only one product is published it is laid out full width, photos on the
+left and details on the right. Two or more go in a grid.
 
 `/api/tech` serves the public fields. `TECH_FILE` points the server
 at a different file.

@@ -1,12 +1,27 @@
 {
   "items": [
     {
-      "id": "ext-01",
-      "published": false,
-      "title": "",
-      "description": "",
-      "price": null,
-      "images": [],
+      "id": "kospet-tank-x2",
+      "published": true,
+      "title": "KOSPET TANK X2 Smart Watch",
+      "description": "A rugged smart watch with a curved screen and a full metal body.",
+      "features": [
+        "1.64 inch AMOLED curved screen with Corning Gorilla Glass 3",
+        "Full metal body",
+        "5ATM and IP69K water rating",
+        "Bluetooth calling and a voice assistant",
+        "170 sport modes",
+        "Tested to MIL-STD-810H"
+      ],
+      "price": 160,
+      "images": [
+        "/assets/tech/tank-x2-silver.webp",
+        "/assets/tech/tank-x2-curved.webp",
+        "/assets/tech/tank-x2-waterproof.webp",
+        "/assets/tech/tank-x2-rugged.webp",
+        "/assets/tech/tank-x2-sports.webp",
+        "/assets/tech/tank-x2-calling.webp"
+      ],
       "options": [],
       "delivery": "",
       "checkoutUrl": "",
@@ -19,10 +34,11 @@
       }
     },
     {
-      "id": "ext-02",
+      "id": "draft-02",
       "published": false,
       "title": "",
       "description": "",
+      "features": [],
       "price": null,
       "images": [],
       "options": [],

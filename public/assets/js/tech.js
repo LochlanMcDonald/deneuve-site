@@ -51,6 +51,54 @@ function blank(title) {
   return el('div', 'item__blank', (title.trim()[0] || '?').toUpperCase());
 }
 
+/** The main photo, plus a row of thumbnails when there is more than one. */
+function gallery(item) {
+  const wrap = el('div', 'item__gallery');
+  const media = el('div', 'item__media');
+  wrap.append(media);
+
+  if (!item.images.length) {
+    media.append(blank(item.title));
+    return wrap;
+  }
+
+  const main = el('img');
+  main.src = item.images[0];
+  main.alt = item.title;
+  main.decoding = 'async';
+  main.addEventListener('error', () => main.replaceWith(blank(item.title)), { once: true });
+  media.append(main);
+
+  if (item.images.length < 2) return wrap;
+
+  const thumbs = el('div', 'item__thumbs');
+  thumbs.setAttribute('role', 'group');
+  thumbs.setAttribute('aria-label', `Photos of ${item.title}`);
+
+  item.images.forEach((src, i) => {
+    const btn = el('button', 'item__thumb');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', `Photo ${i + 1} of ${item.images.length}`);
+    btn.setAttribute('aria-pressed', String(i === 0));
+
+    const img = el('img');
+    img.src = src;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    btn.append(img);
+
+    btn.addEventListener('click', () => {
+      main.src = src;
+      [...thumbs.children].forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    });
+    thumbs.append(btn);
+  });
+
+  wrap.append(thumbs);
+  return wrap;
+}
+
 function metaRow(label, value) {
   const row = el('div');
   row.append(el('dt', '', label), el('dd', '', value));
@@ -60,22 +108,15 @@ function metaRow(label, value) {
 function card(item, currency) {
   const node = el('article', 'item');
 
-  const media = el('div', 'item__media');
-  if (item.imageUrl) {
-    const img = el('img');
-    img.src = item.imageUrl;
-    img.alt = item.title;
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    img.addEventListener('error', () => img.replaceWith(blank(item.title)), { once: true });
-    media.append(img);
-  } else {
-    media.append(blank(item.title));
-  }
-
   const body = el('div', 'item__body');
   body.append(el('h2', 'item__title', item.title));
   if (item.description) body.append(el('p', 'item__desc', item.description));
+
+  if (item.features.length) {
+    const list = el('ul', 'item__features');
+    item.features.forEach((feature) => list.append(el('li', '', feature)));
+    body.append(list);
+  }
 
   const meta = el('dl', 'item__meta');
   if (item.options.length) meta.append(metaRow('Options', item.options.join(', ')));
@@ -99,7 +140,7 @@ function card(item, currency) {
   foot.append(action);
 
   body.append(foot);
-  node.append(media, body);
+  node.append(gallery(item), body);
   return node;
 }
 
@@ -118,7 +159,8 @@ async function load() {
         title: String(it.title ?? ''),
         description: String(it.description ?? ''),
         price: Number(it.price),
-        imageUrl: imageUrl(it.imageUrl),
+        images: (Array.isArray(it.images) ? it.images : []).map(imageUrl).filter(Boolean),
+        features: Array.isArray(it.features) ? it.features.map(String) : [],
         options: Array.isArray(it.options) ? it.options.map(String) : [],
         delivery: String(it.delivery ?? ''),
         checkoutUrl: httpsUrl(it.checkoutUrl),
@@ -130,6 +172,8 @@ async function load() {
       grid.replaceChildren(state('Nothing here yet', 'Check back soon.'));
       return;
     }
+    // One product gets the whole width, laid out as a product page.
+    grid.classList.toggle('grid--solo', items.length === 1);
     grid.replaceChildren(...items.map((it) => card(it, currency)));
   } catch (err) {
     console.error('[tech] could not load:', err);

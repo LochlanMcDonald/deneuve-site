@@ -50,6 +50,7 @@ function toPublic(raw) {
     id: text(raw.id) || title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
     title,
     description: text(raw.description),
+    features: (Array.isArray(raw.features) ? raw.features : []).map(text).filter(Boolean),
     price,
     images,
     imageUrl: images[0] || '',

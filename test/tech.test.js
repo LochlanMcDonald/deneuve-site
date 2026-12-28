@@ -2,10 +2,11 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('fs');
 const path = require('path');
 
 const { getProducts, toPublic } = require('../src/tech');
-const { createApp } = require('../src/app');
+const { createApp, PUBLIC_DIR } = require('../src/app');
 
 const FIXTURE = path.join(__dirname, 'fixtures', 'tech.json');
 
@@ -20,7 +21,7 @@ test('supplier details never reach the public listing', async () => {
   assert.doesNotMatch(body, /supplier/i);
   assert.doesNotMatch(body, /9\.5/);
   assert.deepEqual(Object.keys(items[0]).sort(), [
-    'available', 'checkoutUrl', 'delivery', 'description', 'id',
+    'available', 'checkoutUrl', 'delivery', 'description', 'features', 'id',
     'imageUrl', 'images', 'options', 'price', 'title',
   ]);
 });
@@ -34,9 +35,11 @@ test('unsafe image and payment links are dropped', async () => {
   assert.equal(two.available, false);
 });
 
-test('blank options are removed', async () => {
-  const [one] = await getProducts(FIXTURE);
+test('blank options and features are removed', async () => {
+  const [one, two] = await getProducts(FIXTURE);
   assert.deepEqual(one.options, ['Small', 'Medium']);
+  assert.deepEqual(one.features, ['First point', 'Second point']);
+  assert.deepEqual(two.features, []);
 });
 
 test('a protocol-relative image is not treated as one of our own files', () => {
@@ -53,6 +56,10 @@ test('the product file that ships is valid and only lists finished entries', asy
   for (const item of items) {
     assert.ok(item.title);
     assert.ok(item.price > 0);
+    // Every photo we host ourselves has to exist on disk.
+    for (const image of item.images.filter((src) => src.startsWith('/'))) {
+      assert.ok(fs.existsSync(path.join(PUBLIC_DIR, image)), `missing ${image}`);
+    }
   }
 });
 
