@@ -155,6 +155,34 @@ img { display: block; max-width: 100%; }
 .item__meta { display: grid; gap: 0.25rem; font-size: 0.9rem; }
 .item__meta > div { display: grid; grid-template-columns: 5.25rem 1fr; gap: 0.5rem; }
 .item__meta dt { color: var(--muted); }
+.item__meta > div { align-items: center; }
+
+.item__options { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+
+.opt {
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--text);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* An option that cannot be bought right now. */
+.opt--off {
+  border: 1px dashed var(--line);
+  background: var(--sunk);
+  color: var(--muted);
+  font-weight: 400;
+  text-decoration: line-through;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 .item__foot {
   display: flex;

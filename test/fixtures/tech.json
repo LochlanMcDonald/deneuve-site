@@ -8,7 +8,7 @@
       "features": ["First point", "", "Second point"],
       "price": 48,
       "images": ["/assets/img/mark-small.png", "javascript:alert(1)", "https://img.example.test/one.jpg"],
-      "options": ["Small", "Medium", ""],
+      "options": ["Small", { "name": "Medium", "available": false }, "", { "name": " " }],
       "checkoutUrl": "https://pay.example.test/one",
       "supplier": { "name": "Supplier", "itemId": "123", "url": "https://supplier.example.test/123", "cost": 9.5 }
     },

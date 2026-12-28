@@ -37,7 +37,10 @@ test('unsafe image and payment links are dropped', async () => {
 
 test('blank options and features are removed', async () => {
   const [one, two] = await getProducts(FIXTURE);
-  assert.deepEqual(one.options, ['Small', 'Medium']);
+  assert.deepEqual(one.options, [
+    { name: 'Small', available: true },
+    { name: 'Medium', available: false },
+  ]);
   assert.deepEqual(one.features, ['First point', 'Second point']);
   assert.deepEqual(two.features, []);
 });

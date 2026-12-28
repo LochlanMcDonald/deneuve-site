@@ -119,7 +119,20 @@ function card(item, currency) {
   }
 
   const meta = el('dl', 'item__meta');
-  if (item.options.length) meta.append(metaRow('Options', item.options.join(', ')));
+  if (item.options.length) {
+    const row = el('div');
+    const list = el('ul', 'item__options');
+    item.options.forEach((opt) => {
+      const chip = el('li', opt.available ? 'opt' : 'opt opt--off', opt.name);
+      // Greyed out and struck through on screen; said in words for screen readers.
+      if (!opt.available) chip.append(el('span', 'sr', ' (not available)'));
+      list.append(chip);
+    });
+    const dd = el('dd');
+    dd.append(list);
+    row.append(el('dt', '', 'Options'), dd);
+    meta.append(row);
+  }
   if (meta.children.length) body.append(meta);
 
   const foot = el('div', 'item__foot');
@@ -160,7 +173,9 @@ async function load() {
         price: Number(it.price),
         images: (Array.isArray(it.images) ? it.images : []).map(imageUrl).filter(Boolean),
         features: Array.isArray(it.features) ? it.features.map(String) : [],
-        options: Array.isArray(it.options) ? it.options.map(String) : [],
+        options: (Array.isArray(it.options) ? it.options : [])
+          .map((o) => ({ name: String(o?.name ?? ''), available: o?.available !== false }))
+          .filter((o) => o.name),
         checkoutUrl: httpsUrl(it.checkoutUrl),
         available: it.available !== false,
       }))

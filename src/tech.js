@@ -33,6 +33,16 @@ function imageRef(value) {
 const text = (value) => (typeof value === 'string' ? value.trim() : '');
 
 /**
+ * An option is a size or colour. In the file it is either a plain string, or
+ * `{ "name": "Black", "available": false }` to show it greyed out.
+ */
+function option(raw) {
+  const name = text(typeof raw === 'string' ? raw : raw?.name);
+  if (!name) return null;
+  return { name, available: typeof raw === 'string' || raw.available !== false };
+}
+
+/**
  * Turns a stored entry into a public listing, or null if it is not ready.
  * An entry is only listed when it is marked published and has a title and a
  * real price, so a half-filled draft can never reach the page.
@@ -54,7 +64,7 @@ function toPublic(raw) {
     price,
     images,
     imageUrl: images[0] || '',
-    options: (Array.isArray(raw.options) ? raw.options : []).map(text).filter(Boolean),
+    options: (Array.isArray(raw.options) ? raw.options : []).map(option).filter(Boolean),
     checkoutUrl: httpsUrl(raw.checkoutUrl),
     available: raw.available !== false,
   };

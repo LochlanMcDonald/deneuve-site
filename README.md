@@ -143,7 +143,7 @@ One entry per product in `data/tech.json`:
 | `features` | Short points, as a list of strings. Shown as a bullet list. |
 | `price` | A number, in CAD. This is the selling price, not the supplier cost. |
 | `images` | Paths under `/assets/tech/` or `https://` URLs. The first is the main photo; the rest are thumbnails. |
-| `options` | Sizes or colours, as a list of strings. |
+| `options` | Sizes or colours. A plain string, or `{ "name": "Black", "available": false }` to show it greyed out. |
 | `checkoutUrl` | An `https://` payment link. The Buy button goes there. |
 | `available` | `false` shows the product as sold out. |
 | `supplier` | Private. Where it is bought and what it costs. Never sent to the browser. |

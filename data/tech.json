@@ -24,7 +24,10 @@
       ],
       "options": [
         "Silver",
-        "Black"
+        {
+          "name": "Black",
+          "available": false
+        }
       ],
       "checkoutUrl": "https://buy.stripe.com/9B6bJ34MX5ZE8IG0xg2Nq03",
       "available": true,
