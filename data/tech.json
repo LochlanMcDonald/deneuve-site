@@ -22,7 +22,10 @@
         "/assets/tech/tank-x2-sports.webp",
         "/assets/tech/tank-x2-calling.webp"
       ],
-      "options": [],
+      "options": [
+        "Silver",
+        "Black"
+      ],
       "delivery": "",
       "checkoutUrl": "https://buy.stripe.com/9B6bJ34MX5ZE8IG0xg2Nq03",
       "available": true,
