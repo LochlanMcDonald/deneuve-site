@@ -120,7 +120,6 @@ function card(item, currency) {
 
   const meta = el('dl', 'item__meta');
   if (item.options.length) meta.append(metaRow('Options', item.options.join(', ')));
-  if (item.delivery) meta.append(metaRow('Delivery', item.delivery));
   if (meta.children.length) body.append(meta);
 
   const foot = el('div', 'item__foot');
@@ -162,7 +161,6 @@ async function load() {
         images: (Array.isArray(it.images) ? it.images : []).map(imageUrl).filter(Boolean),
         features: Array.isArray(it.features) ? it.features.map(String) : [],
         options: Array.isArray(it.options) ? it.options.map(String) : [],
-        delivery: String(it.delivery ?? ''),
         checkoutUrl: httpsUrl(it.checkoutUrl),
         available: it.available !== false,
       }))

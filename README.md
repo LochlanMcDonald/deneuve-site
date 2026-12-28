@@ -144,7 +144,6 @@ One entry per product in `data/tech.json`:
 | `price` | A number, in CAD. This is the selling price, not the supplier cost. |
 | `images` | Paths under `/assets/tech/` or `https://` URLs. The first is the main photo; the rest are thumbnails. |
 | `options` | Sizes or colours, as a list of strings. |
-| `delivery` | Delivery time in plain words, for example `Two to three weeks`. |
 | `checkoutUrl` | An `https://` payment link. The Buy button goes there. |
 | `available` | `false` shows the product as sold out. |
 | `supplier` | Private. Where it is bought and what it costs. Never sent to the browser. |

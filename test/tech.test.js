@@ -21,7 +21,7 @@ test('supplier details never reach the public listing', async () => {
   assert.doesNotMatch(body, /supplier/i);
   assert.doesNotMatch(body, /9\.5/);
   assert.deepEqual(Object.keys(items[0]).sort(), [
-    'available', 'checkoutUrl', 'delivery', 'description', 'features', 'id',
+    'available', 'checkoutUrl', 'description', 'features', 'id',
     'imageUrl', 'images', 'options', 'price', 'title',
   ]);
 });

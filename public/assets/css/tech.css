@@ -216,11 +216,9 @@ img { display: block; max-width: 100%; }
 
 .ghost { aspect-ratio: 4 / 5; border-radius: var(--radius); background: var(--sunk); }
 
-.note {
-  color: var(--muted);
-  font-size: 0.9rem;
-  padding-block: clamp(1.75rem, 5vw, 3rem) clamp(3rem, 8vw, 5rem);
-}
+.note { color: var(--muted); font-size: 0.9rem; padding-top: 1.5rem; }
+
+main { padding-bottom: clamp(3rem, 8vw, 5rem); }
 
 @media (prefers-reduced-motion: no-preference) {
   .ghost { animation: pulse 1.4s ease-in-out infinite; }

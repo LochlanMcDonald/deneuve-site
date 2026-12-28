@@ -55,7 +55,6 @@ function toPublic(raw) {
     images,
     imageUrl: images[0] || '',
     options: (Array.isArray(raw.options) ? raw.options : []).map(text).filter(Boolean),
-    delivery: text(raw.delivery),
     checkoutUrl: httpsUrl(raw.checkoutUrl),
     available: raw.available !== false,
   };
