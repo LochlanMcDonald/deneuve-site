@@ -49,18 +49,18 @@ src/
   app.js                Builds the Express app (separate so tests can mount it)
   config.js             Environment-driven settings
   catalogue.js          Upstream fetch, normalisation, in-memory cache
-  extension.js          Reads data/extension.json, returns the public listing
+  tech.js               Reads data/tech.json, returns the public listing
   middleware.js         Security headers, request log, static cache policy
 public/
   index.html            The shop
   about.html            What the business actually is, in detail
-  extension.html        A separate storefront on the same domain. See below.
+  tech.html             A separate storefront on the same domain. See below.
   404.html 500.html     Error pages
   assets/css/           styles.css (design system) + fonts.css (self-hosted faces)
   assets/js/            theme.js (pre-paint) + ES modules: util, ui, cart, shop, forms
   assets/fonts/         Fraunces, Jost, Alfa Slab One — woff2, latin + latin-ext
   assets/img/           Derived web images. Generated; do not edit by hand.
-data/extension.json     Products for /extension. Edited by hand.
+data/tech.json          Products for /tech. Edited by hand.
 artwork/                Full-resolution masters. Not served.
 tools/build-assets.py   Regenerates public/assets/img/ from artwork/
 test/                   node:test suites and a sample catalogue fixture
@@ -116,24 +116,24 @@ light backgrounds), trims, resizes, quantises, and writes PNG and WebP plus
 favicons and the social card. This took the two logo files from 4.9 MB to
 56 kB. The script prints which format won for each image; reference that one.
 
-## The Extension page
+## The Tech page
 
-`/extension` is a separate storefront. It has nothing to do with Deneuve; it
+`/tech` is a separate storefront. It has nothing to do with Deneuve; it
 only reuses the domain and the server. It loads none of the Deneuve styles,
 scripts, fonts or artwork, and the Deneuve pages do not link to it.
 
 ```
-public/extension.html             The page
-public/assets/css/extension.css   Its own stylesheet
-public/assets/js/extension.js     Its own script, no shared imports
-src/extension.js                  Reads the product file, returns the public fields
-data/extension.json               The products. Edited by hand.
+public/tech.html             The page
+public/assets/css/tech.css   Its own stylesheet
+public/assets/js/tech.js     Its own script, no shared imports
+src/tech.js                  Reads the product file, returns the public fields
+data/tech.json               The products. Edited by hand.
 ```
 
-The page name "Extension" is a working title taken from the URL. It appears in
-`extension.html` (title, wordmark, heading).
+The page name "Tech" is a working title taken from the URL. It appears in
+`tech.html` (title, wordmark, heading).
 
-One entry per product in `data/extension.json`:
+One entry per product in `data/tech.json`:
 
 | Field | What it is |
 | --- | --- |
@@ -151,7 +151,7 @@ An entry only shows when `published` is `true` and it has a title and a price
 above zero. Without a `checkoutUrl` it shows with a disabled "Coming soon"
 button, because there is no payment system on this server.
 
-`/api/extension` serves the public fields. `EXTENSION_FILE` points the server
+`/api/tech` serves the public fields. `TECH_FILE` points the server
 at a different file.
 
 Still to write before this page sells anything: a returns policy, and who the

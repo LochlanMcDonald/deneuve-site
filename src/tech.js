@@ -4,11 +4,11 @@ const fs = require('fs/promises');
 const config = require('./config');
 
 /**
- * Extension: a separate storefront that shares this domain and server with
+ * Tech: a separate storefront that shares this domain and server with
  * the Deneuve site, and nothing else. Its products are bought from a supplier
  * and shipped by them.
  *
- * The product list is a file we own (data/extension.json), edited by hand. Each entry carries private supplier details (where we buy
+ * The product list is a file we own (data/tech.json), edited by hand. Each entry carries private supplier details (where we buy
  * it, what it costs us) next to the public listing, so nothing is passed
  * through as-is: `toPublic` builds the customer-facing shape field by field.
  */
@@ -61,7 +61,7 @@ function toPublic(raw) {
 }
 
 /** Reads the file fresh each time. It is tiny, and edits show up at once. */
-async function getExtension(file = config.extension.file) {
+async function getProducts(file = config.tech.file) {
   let body;
   try {
     body = await fs.readFile(file, 'utf8');
@@ -74,4 +74,4 @@ async function getExtension(file = config.extension.file) {
   return list.map(toPublic).filter(Boolean);
 }
 
-module.exports = { getExtension, toPublic };
+module.exports = { getProducts, toPublic };

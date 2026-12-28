@@ -6,7 +6,7 @@ const compression = require('compression');
 
 const config = require('./config');
 const catalogue = require('./catalogue');
-const extension = require('./extension');
+const tech = require('./tech');
 const { securityHeaders, requestLog, staticCache } = require('./middleware');
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
@@ -55,14 +55,14 @@ function createApp({ quiet = false } = {}) {
     }
   });
 
-  /** Products for the standalone /extension storefront. Published ones only. */
-  app.get('/api/extension', async (req, res) => {
+  /** Products for the standalone /tech storefront. Published ones only. */
+  app.get('/api/tech', async (req, res) => {
     try {
-      const items = await extension.getExtension();
+      const items = await tech.getProducts();
       res.setHeader('Cache-Control', 'no-cache');
       res.json({ items, count: items.length, currency: config.shop.currency });
     } catch (err) {
-      if (!quiet) console.error('[extension] could not read the product file:', err.message);
+      if (!quiet) console.error('[tech] could not read the product file:', err.message);
       res.status(503).json({ items: [], count: 0, error: 'This page is temporarily unavailable.' });
     }
   });

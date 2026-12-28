@@ -22,9 +22,9 @@ const config = {
     staleTtlMs: Number(process.env.ITEMS_STALE_TTL_MS) || 24 * 60 * 60 * 1000,
   },
 
-  /** Products for the standalone /extension storefront. A JSON file we edit by hand. */
-  extension: {
-    file: process.env.EXTENSION_FILE || path.join(__dirname, '..', 'data', 'extension.json'),
+  /** Products for the standalone /tech storefront. A JSON file we edit by hand. */
+  tech: {
+    file: process.env.TECH_FILE || path.join(__dirname, '..', 'data', 'tech.json'),
   },
 
   shop: {

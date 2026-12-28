@@ -1,13 +1,13 @@
 /**
- * The Extension page. A standalone storefront that shares this domain with
+ * The Tech page. A standalone storefront that shares this domain with
  * the Deneuve site but none of its code, so this file imports nothing.
  *
- * Products come from /api/extension. Each one is paid for through its own
+ * Products come from /api/tech. Each one is paid for through its own
  * payment link. Text is always set with textContent, and image and payment
  * URLs are checked before they are used.
  */
 
-const grid = document.getElementById('extensionGrid');
+const grid = document.getElementById('productGrid');
 
 /** A payment link leaves the site, so only https is ever rendered. */
 function httpsUrl(value) {
@@ -108,7 +108,7 @@ async function load() {
   grid.replaceChildren(el('div', 'ghost'), el('div', 'ghost'));
 
   try {
-    const res = await fetch('/api/extension', { headers: { accept: 'application/json' } });
+    const res = await fetch('/api/tech', { headers: { accept: 'application/json' } });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
 
@@ -132,7 +132,7 @@ async function load() {
     }
     grid.replaceChildren(...items.map((it) => card(it, currency)));
   } catch (err) {
-    console.error('[extension] could not load:', err);
+    console.error('[tech] could not load:', err);
     const block = state('Something went wrong', 'The products did not load.');
     const retry = el('button', 'btn', 'Try again');
     retry.type = 'button';
