@@ -16,7 +16,10 @@
       "images": [
         "/assets/quran/cover.webp",
         "/assets/quran/features.webp",
-        "/assets/quran/explore.webp"
+        "/assets/quran/explore.webp",
+        "/assets/quran/pages.webp",
+        "/assets/quran/size.webp",
+        "/assets/quran/inside.webp"
       ],
       "options": [],
       "checkoutUrl": "https://buy.stripe.com/28E6oJ6V5co2cYW2Fo2Nq04",
